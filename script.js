@@ -138,3 +138,41 @@ $(function () {
         startY = 0;
     }, { passive: true });
 });
+
+/* PREVIOUS AND NEXT PAGE BUTTONS */
+
+(function () {
+    const pages = [
+        "index.html",
+        "about.html",
+        "courses.html",
+        "facilities.html",
+        "admission.html",
+        "student-registration.html",
+        "contact.html"
+    ];
+
+    const current = location.pathname.split("/").pop() || "index.html";
+    const index = pages.indexOf(current);
+
+    if (index === -1) return;
+
+    const navigation = document.createElement("div");
+    navigation.className = "page-navigation";
+
+    if (index > 0) {
+        const previous = document.createElement("a");
+        previous.href = pages[index - 1];
+        previous.textContent = "← Previous";
+        navigation.appendChild(previous);
+    }
+
+    if (index < pages.length - 1) {
+        const next = document.createElement("a");
+        next.href = pages[index + 1];
+        next.textContent = "Next →";
+        navigation.appendChild(next);
+    }
+
+    document.querySelector("main").appendChild(navigation);
+})();
