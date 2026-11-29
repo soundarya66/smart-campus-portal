@@ -46,3 +46,90 @@ input,select,textarea{font:inherit;padding:11px;border:1px solid #cbd5df;border-
 .wide{grid-column:1/-1}#message{color:#a22}.success{padding:30px;background:#eaf7ed;border-radius:12px;text-align:center}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.split img,.gallery img,article img{width:100%;object-fit:cover;border-radius:10px}.split img{height:350px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery img{height:260px}footer{padding:30px 6%;background:#102033;color:#fff}@media(max-width:850px){header{flex-wrap:wrap}nav{gap:9px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){#toggle{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}.cards,.grid,.split,.gallery{grid-template-columns:1fr}.wide{grid-column:auto}.section{padding:40px 5%}.hero{min-height:440px}}
 .facilities-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.facility-card{padding:0;overflow:hidden}.facility-card img{display:block;width:100%;height:220px;object-fit:cover;border-radius:0}.facility-card h3,.facility-card p{margin:14px 20px}.facility-card p{color:#647181;font-size:14px}@media(max-width:850px){.facilities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.facilities-grid{grid-template-columns:1fr}.facility-card img{height:210px}}
+
+/* LEFT SIDEBAR NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 28px;
+    overflow-y: auto;
+    background: #102b55;
+    box-shadow: 3px 0 15px #0002;
+    z-index: 100;
+}
+
+.brand {
+    color: white;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+#toggle {
+    display: none;
+}
+
+nav {
+    display: flex !important;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+}
+
+nav a {
+    display: block;
+    color: white;
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #24518a;
+    color: white;
+}
+
+main,
+footer {
+    margin-left: 250px;
+}
+
+@media (max-width: 650px) {
+    header {
+        width: 180px;
+        padding: 20px 12px;
+        gap: 20px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 10px 7px;
+    }
+
+    main,
+    footer {
+        margin-left: 180px;
+    }
+
+    .section {
+        padding: 30px 12px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+}
