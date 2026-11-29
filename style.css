@@ -47,24 +47,26 @@ input,select,textarea{font:inherit;padding:11px;border:1px solid #cbd5df;border-
 .split{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.split img,.gallery img,article img{width:100%;object-fit:cover;border-radius:10px}.split img{height:350px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.gallery img{height:260px}footer{padding:30px 6%;background:#102033;color:#fff}@media(max-width:850px){header{flex-wrap:wrap}nav{gap:9px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){#toggle{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}.cards,.grid,.split,.gallery{grid-template-columns:1fr}.wide{grid-column:auto}.section{padding:40px 5%}.hero{min-height:440px}}
 .facilities-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.facility-card{padding:0;overflow:hidden}.facility-card img{display:block;width:100%;height:220px;object-fit:cover;border-radius:0}.facility-card h3,.facility-card p{margin:14px 20px}.facility-card p{color:#647181;font-size:14px}@media(max-width:850px){.facilities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.facilities-grid{grid-template-columns:1fr}.facility-card img{height:210px}}
 
-/* LEFT SIDEBAR NAVIGATION */
 
+/* RESPONSIVE SIDEBAR NAVIGATION */
+
+/* Desktop layout */
 header {
     position: fixed;
     top: 0;
     left: 0;
     width: 250px;
     height: 100vh;
-    padding: 28px 18px;
+    padding: 25px 18px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
     align-items: stretch;
-    gap: 28px;
-    overflow-y: auto;
+    justify-content: flex-start;
+    gap: 25px;
     background: #102b55;
     box-shadow: 3px 0 15px #0002;
-    z-index: 100;
+    z-index: 1000;
+    overflow-y: auto;
 }
 
 .brand {
@@ -78,7 +80,7 @@ header {
 }
 
 nav {
-    display: flex !important;
+    display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     gap: 8px;
@@ -88,7 +90,7 @@ nav {
 nav a {
     display: block;
     color: white;
-    padding: 11px 12px;
+    padding: 12px;
     border-radius: 8px;
     font-size: 15px;
     text-decoration: none;
@@ -104,32 +106,139 @@ footer {
     margin-left: 250px;
 }
 
-@media (max-width: 650px) {
+/* Tablet and mobile layout */
+@media (max-width: 850px) {
+
     header {
-        width: 180px;
-        padding: 20px 12px;
-        gap: 20px;
+        width: 100%;
+        height: 65px;
+        padding: 10px 18px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        overflow: visible;
     }
 
     .brand {
-        font-size: 16px;
+        font-size: 17px;
+    }
+
+    #toggle {
+        display: block;
+        background: #174ea6;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        padding: 9px 13px;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 260px;
+        max-height: calc(100vh - 65px);
+        overflow-y: auto;
+        background: #102b55;
+        padding: 15px;
+        box-shadow: 3px 8px 15px #0003;
+    }
+
+    nav.open {
+        display: flex;
     }
 
     nav a {
-        font-size: 12px;
-        padding: 10px 7px;
+        font-size: 15px;
+        padding: 12px;
     }
 
     main,
     footer {
-        margin-left: 180px;
-    }
-
-    .section {
-        padding: 30px 12px;
+        margin-left: 0;
     }
 
     .hero {
-        padding: 20px;
+        min-height: 400px;
+        padding: 30px 6%;
+    }
+
+    .section {
+        padding: 40px 5%;
+    }
+
+    .cards,
+    .facilities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid,
+    .split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small phone screens */
+@media (max-width: 500px) {
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 25px 5%;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .section {
+        padding: 30px 16px;
+    }
+
+    .cards,
+    .grid,
+    .split,
+    .gallery,
+    .facilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    article,
+    .form {
+        padding: 17px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .wide {
+        grid-column: auto;
+    }
+
+    .split img {
+        height: auto;
+    }
+
+    .gallery img {
+        height: 210px;
+    }
+
+    footer {
+        padding: 25px 18px;
     }
 }
