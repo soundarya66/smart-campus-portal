@@ -1,0 +1,11 @@
+$(function(){$("#year").text(new Date().getFullYear());
+    $("#toggle").on("click",()=> $("nav").toggleClass("open"));
+    const f=$("#registrationForm")[0];if(!f)return;
+    f.addEventListener("submit",async e=>{e.preventDefault();
+        $("#message").text("");
+        if(!f.checkValidity()){f.reportValidity();return;}const val=n=>(f.elements[n]?.value||"").trim(),email=val("email"),phone=val("phone");
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("#message").text("Enter a valid email.");return;}if(phone&&!/^[+()\d\s.-]{7,20}$/.test(phone)){$("#message").text("Enter a valid phone number.");return;}const c=window.SUPABASE_CONFIG;
+        if(!c||c.url.includes("YOUR_")||c.anonKey.includes("YOUR_")){$("#message").text("Configure Supabase URL and anon key in config.js first.");return;}const data={full_name:val('full_name'),usn:val('usn')||null,email,phone,department:val('department'),semester:Number(val('semester')),gender:val('gender')||null,date_of_birth:val('date_of_birth')||null,address:val('address'),guardian_name:val('guardian_name')||null,hobbies:val('hobbies')||null};
+        try{const client=window.supabase.createClient(c.url,c.anonKey);
+            const {error}=await client.from("student_registrations").insert([data]);
+            if(error)throw error;$("#registrationForm").hide();$("#success").prop("hidden",false);}catch(err){$("#message").text("Could not save: "+err.message);}});});
