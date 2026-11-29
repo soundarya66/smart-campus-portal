@@ -242,3 +242,110 @@ footer {
         padding: 25px 18px;
     }
 }
+
+/* SMOOTH SCROLLING */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* RESPONSIVE IMAGES */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* MOBILE AND TABLET IMPROVEMENTS */
+@media (max-width: 850px) {
+    main,
+    footer {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .hero {
+        width: 100%;
+        background-position: center;
+        background-size: cover;
+        padding: 35px 20px;
+    }
+
+    .section {
+        width: 100%;
+        padding: 35px 18px;
+    }
+
+    .cards,
+    .facilities-grid,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .cards article,
+    .facility-card {
+        width: 100%;
+    }
+
+    .split,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .split img,
+    .gallery img,
+    .facility-card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .form {
+        width: 100%;
+        padding: 20px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        min-height: 45px;
+        font-size: 16px;
+    }
+
+    button,
+    .btn {
+        min-height: 44px;
+    }
+}
+
+/* SMALL MOBILE SCREENS */
+@media (max-width: 500px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    article {
+        padding: 18px;
+    }
+
+    footer {
+        padding: 25px 18px;
+    }
+}
+
