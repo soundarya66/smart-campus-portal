@@ -14,3 +14,4 @@ GitHub Pages: create a separate repository for this project; upload this folder'
 Test: visit every navigation link, test empty/invalid submissions, configure Supabase and submit valid test data, verify the row in Table Editor, check mobile layout. Images use externally hosted Unsplash URLs and need internet access.
 
 Security: anon/public key is intended for frontend. Never expose service_role/secret keys. RLS is enabled; only anonymous INSERT is allowed. Use test data for demos and add spam protection/server validation for production.
+Website deployment update
