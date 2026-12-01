@@ -1,15 +1,16 @@
 
 $(function () {
 
+    // Current year
     $("#year").text(new Date().getFullYear());
 
     // Mobile menu
     $("#toggle").on("click", function () {
-        $("nav").toggleClass("open");
+        $("header nav").toggleClass("open");
     });
 
-    $("nav a").on("click", function () {
-        $("nav").removeClass("open");
+    $("header nav a").on("click", function () {
+        $("header nav").removeClass("open");
     });
 
     // Registration form
@@ -66,6 +67,7 @@ $(function () {
             };
 
             try {
+
                 const client = window.supabase.createClient(
                     c.url,
                     c.anonKey
@@ -76,12 +78,14 @@ $(function () {
                     .insert([data]);
 
                 if (error) {
+
                     if (error.code === "23505") {
                         $("#message").text(
                             "Student already registered. Duplicate registration is not allowed."
                         );
                         return;
                     }
+
                     throw error;
                 }
 
@@ -98,11 +102,11 @@ $(function () {
     const pages = [
         "index.html",
         "about.html",
-        "course.html",
-        "facility.html",
+        "courses.html",
+        "facilities.html",
+        "admission.html",
         "student-registration.html",
-        "contact.html",
-        "admin.html"
+        "contact.html"
     ];
 
     let startX = 0;
@@ -114,6 +118,7 @@ $(function () {
     }, { passive: true });
 
     document.addEventListener("touchend", function (e) {
+
         const endX = e.changedTouches[0].screenX;
         const endY = e.changedTouches[0].screenY;
 
@@ -134,9 +139,12 @@ $(function () {
 
         if (diffX > 0 && currentIndex < pages.length - 1) {
             location.href = pages[currentIndex + 1];
-        } else if (diffX < 0 && currentIndex > 0) {
+        }
+
+        if (diffX < 0 && currentIndex > 0) {
             location.href = pages[currentIndex - 1];
         }
+
     }, { passive: true });
 
 });
