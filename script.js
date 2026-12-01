@@ -67,7 +67,6 @@ $(function () {
             };
 
             try {
-
                 const client = window.supabase.createClient(
                     c.url,
                     c.anonKey
@@ -78,7 +77,6 @@ $(function () {
                     .insert([data]);
 
                 if (error) {
-
                     if (error.code === "23505") {
                         $("#message").text(
                             "Student already registered. Duplicate registration is not allowed."
@@ -98,7 +96,7 @@ $(function () {
         });
     }
 
-    // Swipe navigation between pages
+    // Swipe navigation
     const pages = [
         "index.html",
         "about.html",
@@ -130,20 +128,26 @@ $(function () {
             return;
         }
 
-        const currentPage =
-            location.pathname.split("/").pop() || "index.html";
+        const path = window.location.pathname;
+        const currentPage = path.substring(path.lastIndexOf("/") + 1) || "index.html";
 
         const currentIndex = pages.indexOf(currentPage);
 
         if (currentIndex === -1) return;
 
+        let nextIndex = currentIndex;
+
         if (diffX > 0 && currentIndex < pages.length - 1) {
-            location.href = pages[currentIndex + 1];
+            nextIndex++;
+        } else if (diffX < 0 && currentIndex > 0) {
+            nextIndex--;
+        } else {
+            return;
         }
 
-        if (diffX < 0 && currentIndex > 0) {
-            location.href = pages[currentIndex - 1];
-        }
+        const basePath = path.substring(0, path.lastIndexOf("/") + 1);
+
+        window.location.href = basePath + pages[nextIndex];
 
     }, { passive: true });
 
