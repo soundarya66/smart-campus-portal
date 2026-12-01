@@ -94,3 +94,10 @@ $(function () {
     });
 
 });
+$("#toggle").on("click", function () {
+    $("header nav").toggleClass("open");
+});
+
+$("header nav a").on("click", function () {
+    $("header nav").removeClass("open");
+});
