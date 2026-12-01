@@ -1,7 +1,6 @@
 
 $(function () {
 
-    // Current year
     $("#year").text(new Date().getFullYear());
 
     // Mobile menu
@@ -18,7 +17,6 @@ $(function () {
 
     if (f) {
         f.addEventListener("submit", async function (e) {
-
             e.preventDefault();
             $("#message").text("");
 
@@ -45,9 +43,7 @@ $(function () {
 
             const c = window.SUPABASE_CONFIG;
 
-            if (!c || !c.url || !c.anonKey ||
-                c.url.includes("YOUR_") ||
-                c.anonKey.includes("YOUR_")) {
+            if (!c || !c.url || !c.anonKey) {
                 $("#message").text("Configure Supabase in config.js first.");
                 return;
             }
@@ -83,7 +79,6 @@ $(function () {
                         );
                         return;
                     }
-
                     throw error;
                 }
 
@@ -116,39 +111,30 @@ $(function () {
     }, { passive: true });
 
     document.addEventListener("touchend", function (e) {
-
-        const endX = e.changedTouches[0].screenX;
-        const endY = e.changedTouches[0].screenY;
-
-        const diffX = startX - endX;
-        const diffY = startY - endY;
+        const diffX = startX - e.changedTouches[0].screenX;
+        const diffY = startY - e.changedTouches[0].screenY;
 
         if (Math.abs(diffX) < 100 ||
-            Math.abs(diffX) < Math.abs(diffY)) {
-            return;
-        }
+            Math.abs(diffX) < Math.abs(diffY)) return;
 
-        const path = window.location.pathname;
-        const currentPage = path.substring(path.lastIndexOf("/") + 1) || "index.html";
+        const currentPage =
+            location.pathname.split("/").pop() || "index.html";
 
-        const currentIndex = pages.indexOf(currentPage);
+        const index = pages.indexOf(currentPage);
 
-        if (currentIndex === -1) return;
+        if (index === -1) return;
 
-        let nextIndex = currentIndex;
+        let nextIndex = index;
 
-        if (diffX > 0 && currentIndex < pages.length - 1) {
+        if (diffX > 0 && index < pages.length - 1) {
             nextIndex++;
-        } else if (diffX < 0 && currentIndex > 0) {
+        } else if (diffX < 0 && index > 0) {
             nextIndex--;
         } else {
             return;
         }
 
-        const basePath = path.substring(0, path.lastIndexOf("/") + 1);
-
-        window.location.href = basePath + pages[nextIndex];
-
+        location.href = pages[nextIndex];
     }, { passive: true });
 
 });
